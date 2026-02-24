@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Habit Tracker</title>
+
+  <!-- PWA meta -->
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Habits">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="view-title">Today</h1>
+  </header>
+
+  <main id="app">
+    <!-- Today View -->
+    <section id="view-today" class="view active">
+      <div id="today-progress" class="progress-bar-container">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-text" id="progress-text">0 / 0</span>
+      </div>
+      <ul id="today-list" class="habit-list"></ul>
+      <div id="today-empty" class="empty-state hidden">
+        <p>No habits yet!</p>
+        <a href="#manage" class="btn btn-primary">Add your first habit</a>
+      </div>
+    </section>
+
+    <!-- History View -->
+    <section id="view-history" class="view">
+      <div class="calendar-nav">
+        <button id="cal-prev" class="btn btn-icon" aria-label="Previous month">&larr;</button>
+        <span id="cal-month-label" class="cal-month-label"></span>
+        <button id="cal-next" class="btn btn-icon" aria-label="Next month">&rarr;</button>
+      </div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+      <div id="day-detail" class="day-detail hidden"></div>
+    </section>
+
+    <!-- Manage Habits View -->
+    <section id="view-manage" class="view">
+      <form id="habit-form" class="habit-form">
+        <div class="form-row">
+          <input type="text" id="habit-icon" class="input-icon" placeholder="🏃" maxlength="2" aria-label="Icon">
+          <input type="text" id="habit-name" class="input-name" placeholder="Habit name…" required aria-label="Habit name">
+          <button type="submit" class="btn btn-primary" id="habit-submit">Add</button>
+        </div>
+        <input type="hidden" id="habit-edit-id">
+      </form>
+      <ul id="manage-list" class="habit-list manage-list"></ul>
+      <div id="manage-empty" class="empty-state hidden">
+        <p>Add a habit above to get started.</p>
+      </div>
+    </section>
+
+    <!-- About View -->
+    <section id="view-about" class="view">
+      <div class="about-content">
+        <h2>Habit Tracker</h2>
+        <p>A simple, offline-first habit tracker. All data stays on your device.</p>
+
+        <h3>Install</h3>
+        <p>Tap your browser's <strong>"Add to Home Screen"</strong> or install button to use this as a standalone app.</p>
+
+        <h3>Data Backup</h3>
+        <div class="about-actions">
+          <button id="btn-export" class="btn btn-primary">Export Data (JSON)</button>
+          <label class="btn btn-secondary" tabindex="0">
+            Import Data
+            <input type="file" id="btn-import" accept=".json" hidden>
+          </label>
+        </div>
+
+        <h3>About</h3>
+        <p>Built with vanilla HTML, CSS, and JavaScript. No frameworks, no servers, no tracking.</p>
+        <p class="text-muted">v1.0.0</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav">
+    <a href="#today" class="nav-tab active" data-view="today">
+      <span class="nav-icon">✓</span>
+      <span class="nav-label">Today</span>
+    </a>
+    <a href="#history" class="nav-tab" data-view="history">
+      <span class="nav-icon">📅</span>
+      <span class="nav-label">History</span>
+    </a>
+    <a href="#manage" class="nav-tab" data-view="manage">
+      <span class="nav-icon">⚙</span>
+      <span class="nav-label">Manage</span>
+    </a>
+    <a href="#about" class="nav-tab" data-view="about">
+      <span class="nav-icon">ℹ</span>
+      <span class="nav-label">About</span>
+    </a>
+  </nav>
+
+  <script src="js/db.js"></script>
+  <script src="js/streaks.js"></script>
+  <script src="js/habits.js"></script>
+  <script src="js/checklist.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sw-register.js"></script>
+</body>
+</html>
