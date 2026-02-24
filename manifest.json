@@ -2,7 +2,7 @@
   "name": "Habit Tracker",
   "short_name": "Habits",
   "description": "Daily health habit tracker — offline, private, simple.",
-  "start_url": "./index.html",
+  "start_url": "/habit-tracker/",
   "display": "standalone",
   "background_color": "#0f0f1a",
   "theme_color": "#1a1a2e",
