@@ -1,5 +1,5 @@
 // Service Worker — cache-first offline strategy
-const CACHE_NAME = 'habit-tracker-v2';
+const CACHE_NAME = 'habit-tracker-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -34,6 +34,11 @@ self.addEventListener('activate', (event) => {
       )
     ).then(() => self.clients.claim())
   );
+});
+
+// Skip waiting when told by the client
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 // Fetch: cache-first, fall back to network
