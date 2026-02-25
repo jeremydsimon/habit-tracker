@@ -122,25 +122,50 @@ const History = (() => {
       weekday: 'long', month: 'long', day: 'numeric'
     });
 
-    let html = `<h3>${dateLabel}</h3>`;
+    els.dayDetail.innerHTML = `<h3>${dateLabel}</h3>`;
 
     relevantHabits.forEach(habit => {
       const entry = entryMap.get(habit.id);
       const done = entry?.completed || false;
 
-      html += `
-        <div class="day-detail-item">
-          <div class="day-detail-check ${done ? 'yes' : 'no'}">${done ? '✓' : ''}</div>
-          <span>${habit.icon} ${escapeHtml(habit.name)}</span>
-        </div>
-      `;
+      const item = document.createElement('div');
+      item.className = 'day-detail-item';
+
+      const check = document.createElement('div');
+      check.className = `day-detail-check ${done ? 'yes' : 'no'}`;
+      check.textContent = done ? '✓' : '';
+      check.role = 'checkbox';
+      check.setAttribute('aria-checked', done);
+      check.tabIndex = 0;
+
+      check.addEventListener('click', async () => {
+        const notes = entry?.notes || '';
+        await DB.setEntry(habit.id, dateStr, !done, notes);
+        await render();
+        await showDayDetail(dateStr, habits, els);
+      });
+      check.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          check.click();
+        }
+      });
+
+      const label = document.createElement('span');
+      label.innerHTML = `${habit.icon} ${escapeHtml(habit.name)}`;
+
+      item.appendChild(check);
+      item.appendChild(label);
+      els.dayDetail.appendChild(item);
 
       if (entry?.notes) {
-        html += `<div class="day-detail-notes">${escapeHtml(entry.notes)}</div>`;
+        const notesEl = document.createElement('div');
+        notesEl.className = 'day-detail-notes';
+        notesEl.textContent = entry.notes;
+        els.dayDetail.appendChild(notesEl);
       }
     });
 
-    els.dayDetail.innerHTML = html;
     els.dayDetail.classList.remove('hidden');
   }
 
